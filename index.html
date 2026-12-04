@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-<title>Racing</title>
+<title>KERBSTRIKE // 極速路肩 3D 離線賽車</title>
 <style>
   :root {
     --bg: #080a0f;
@@ -18,7 +18,7 @@
     --muted: #94a3b8;
     --font: system-ui, -apple-system, "Segoe UI", Roboto, "PingFang HK", "Noto Sans TC", sans-serif;
   }
-  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; user-select: none; }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
   html, body {
     width: 100%; height: 100%; overflow: hidden;
     background: var(--bg); color: var(--text);
@@ -256,8 +256,20 @@
     display: flex; justify-content: space-between; align-items: flex-end; gap: 10px;
     transition: margin-bottom 0.15s ease;
   }
-  body.touch-active .hud-bottom {
-    margin-bottom: 102px;
+  @media (max-width: 767px) {
+    body.touch-active .hud-bottom {
+      position: fixed; top: 106px; left: 12px; right: auto;
+      flex-direction: column; align-items: flex-start; gap: 6px;
+      margin-bottom: 0;
+    }
+    body.touch-active .telemetry-cluster {
+      margin-left: 0; padding: 6px 10px;
+      background: rgba(8, 12, 20, 0.68);
+      border-color: rgba(255, 255, 255, 0.14);
+    }
+    body.touch-active .telemetry-cluster .speed-num { font-size: 22px !important; }
+    body.touch-active .telemetry-cluster .gear-badge { width: 28px !important; height: 28px !important; font-size: 14px !important; }
+    body.touch-active .telemetry-cluster .bars-col { width: 72px !important; }
   }
   .telemetry-cluster {
     display: flex; align-items: center; gap: 10px;
@@ -299,31 +311,75 @@
     box-shadow: 0 0 8px var(--cyan);
   }
 
-  /* Mobile Touch Controls (Dedicated Bottom 96px Zone) */
+  /* Mobile Touch Controls (Sleek Pro Motorsport Glassmorphic Pads) */
   .touch-controls {
-    position: fixed; left: 0; right: 0; bottom: 0; height: 98px;
-    pointer-events: none; z-index: 12;
+    position: fixed; left: 0; right: 0; bottom: 0; height: 142px;
+    pointer-events: auto; z-index: 12;
     display: flex; justify-content: space-between; align-items: flex-end;
-    padding: 6px 12px 12px;
-    background: linear-gradient(180deg, rgba(8,10,15,0) 0%, rgba(8,10,15,0.65) 100%);
+    padding: 8px 14px 16px;
+    background: linear-gradient(180deg, rgba(6,8,14,0) 0%, rgba(6,8,14,0.42) 100%);
+    touch-action: none;
   }
-  .touch-cluster {
-    display: flex; gap: 8px; align-items: flex-end; pointer-events: auto;
+  .touch-side {
+    display: flex; flex-direction: column; gap: 9px; pointer-events: auto; touch-action: none;
+  }
+  .touch-side.left { align-items: flex-start; }
+  .touch-side.right { align-items: flex-end; }
+  .touch-row {
+    display: flex; gap: 10px; align-items: flex-end; touch-action: none;
   }
   .touch-btn {
-    width: 58px; height: 60px; border-radius: 14px;
-    background: rgba(15, 23, 42, 0.72); border: 2px solid rgba(255,255,255,0.24);
-    color: #fff; font-weight: 800; font-size: 12px; line-height: 1.15; text-align: center;
-    display: flex; flex-direction: column; align-items: center; justify-content: center;
-    backdrop-filter: blur(6px); touch-action: none;
+    width: 72px; height: 70px; border-radius: 14px;
+    background: rgba(10, 15, 26, 0.44); border: 1px solid rgba(255, 255, 255, 0.18);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.08), 0 6px 18px rgba(0,0,0,0.32);
+    color: rgba(241, 245, 249, 0.92); font-weight: 700; font-size: 10px; letter-spacing: 0.9px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    transition: transform 0.08s ease, background 0.1s ease, border-color 0.1s ease, box-shadow 0.1s ease;
+    touch-action: none; pointer-events: none;
   }
-  .touch-btn.active { background: rgba(0,229,255,0.38); border-color: var(--cyan); transform: scale(0.94); }
-  .touch-btn.gas { width: 64px; height: 76px; border-color: rgba(0,230,118,0.65); background: rgba(0, 45, 25, 0.65); }
-  .touch-btn.gas.active { background: rgba(0,230,118,0.42); }
-  .touch-btn.brake { width: 58px; height: 64px; border-color: rgba(255,42,75,0.65); background: rgba(50, 12, 20, 0.65); }
-  .touch-btn.brake.active { background: rgba(255,42,75,0.45); }
-  .touch-btn.nitro { width: 52px; height: 54px; border-color: rgba(0,229,255,0.6); font-size: 10px; }
-  .touch-btn.drift { width: 52px; height: 54px; font-size: 10px; }
+  .touch-btn svg { width: 24px; height: 24px; stroke: currentColor; fill: none; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+  .touch-btn.active {
+    background: rgba(0, 229, 255, 0.24); border-color: rgba(0, 229, 255, 0.85);
+    box-shadow: 0 0 18px rgba(0, 229, 255, 0.35), inset 0 1px 0 rgba(255,255,255,0.2);
+    color: #fff; transform: scale(0.94);
+  }
+  .touch-btn.gas {
+    width: 76px; height: 82px;
+    border-color: rgba(0, 230, 118, 0.38); background: rgba(6, 28, 18, 0.46); color: #86efac;
+  }
+  .touch-btn.gas.active {
+    background: rgba(0, 230, 118, 0.30); border-color: #00e676; color: #fff;
+    box-shadow: 0 0 20px rgba(0, 230, 118, 0.4);
+  }
+  .touch-btn.brake {
+    width: 64px; height: 68px;
+    border-color: rgba(255, 42, 75, 0.38); background: rgba(34, 10, 16, 0.46); color: #fda4af;
+  }
+  .touch-btn.brake.active {
+    background: rgba(255, 42, 75, 0.34); border-color: #ff2a4b; color: #fff;
+    box-shadow: 0 0 18px rgba(255, 42, 75, 0.4);
+  }
+  .touch-btn.nitro {
+    width: 96px; height: 36px; border-radius: 999px;
+    border-color: rgba(0, 229, 255, 0.42); background: rgba(6, 24, 38, 0.48); color: #7dd3fc;
+    flex-direction: row; gap: 6px; font-size: 11px;
+  }
+  .touch-btn.nitro svg { width: 15px; height: 15px; }
+  .touch-btn.nitro.active {
+    background: rgba(0, 229, 255, 0.34); border-color: #00e5ff; color: #fff;
+    box-shadow: 0 0 16px rgba(0, 229, 255, 0.45);
+  }
+  .touch-btn.drift {
+    width: 96px; height: 36px; border-radius: 999px;
+    border-color: rgba(255, 255, 255, 0.24); background: rgba(12, 16, 28, 0.48); color: #e2e8f0;
+    flex-direction: row; gap: 6px; font-size: 11px;
+  }
+  .touch-btn.drift svg { width: 15px; height: 15px; }
+  .touch-btn.drift.active {
+    background: rgba(255, 208, 0, 0.28); border-color: #ffd000; color: #fff;
+    box-shadow: 0 0 16px rgba(255, 208, 0, 0.35);
+  }
 
   /* Modal (Pause / Results / Toast) */
   .modal-backdrop {
@@ -359,7 +415,7 @@
     <div class="top-bar">
       <div class="brand">
         <span class="brand-badge">OFFLINE 3D</span>
-        <span class="brand-title">公路賽車手</span>
+        <span class="brand-title">KERBSTRIKE 極速路肩</span>
       </div>
       <div class="status-pills">
         <span class="pill wasm" id="wasmStatusPill">WASM 物理核心: 載入中</span>
@@ -379,7 +435,7 @@
     <div class="menu-body split" id="tab-race">
       <div class="card">
         <div class="card-title">
-          <span>選擇賽道 (9條極限地形賽道)</span>
+          <span>選擇賽道 (10條極限地形賽道)</span>
           <span style="font-size:11px; color:var(--muted);">3D即時光影與地形</span>
         </div>
         <div class="track-grid" id="trackGrid"></div>
@@ -392,7 +448,7 @@
             <div style="font-size:12px; color:var(--muted); margin-bottom:6px;">賽制模式</div>
             <div class="chip-row" id="modeChips">
               <div class="chip selected" data-mode="quick">單場計時賽 (3圈)</div>
-              <div class="chip" data-mode="champ">九站世界錦標賽 (總積分制)</div>
+              <div class="chip" data-mode="champ">十站世界錦標賽 (總積分制)</div>
             </div>
           </div>
           <div style="margin-bottom:14px;">
@@ -573,19 +629,37 @@
   </div>
 </div>
 
-<!-- TOUCH OVERLAY -->
+<!-- TOUCH OVERLAY (Pro Glassmorphic Motorsport Pads) -->
 <div id="touchOverlay" class="touch-controls hidden">
-  <div class="touch-cluster" id="touchLeftCluster">
-    <div id="touchSteerCluster" style="display:flex; gap:8px;">
-      <div class="touch-btn" id="tLeft">◀<br>左轉</div>
-      <div class="touch-btn" id="tRight">▶<br>右轉</div>
+  <div class="touch-side left" id="touchLeftCluster">
+    <div class="touch-btn drift" id="tDrift">
+      <svg viewBox="0 0 24 24"><path d="M4 17c4-2 6-6 7-11M11 19c4-2 6-6 7-11"/><path d="M15 6l3-2 2 3"/></svg>
+      <span>DRIFT</span>
     </div>
-    <div class="touch-btn nitro" id="tNitro">NITRO<br>氮氣</div>
-    <div class="touch-btn drift" id="tDrift">DRIFT<br>甩尾</div>
+    <div class="touch-row" id="touchSteerCluster">
+      <div class="touch-btn" id="tLeft">
+        <svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>
+      </div>
+      <div class="touch-btn" id="tRight">
+        <svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>
+      </div>
+    </div>
   </div>
-  <div class="touch-cluster">
-    <div class="touch-btn brake" id="tBrake">煞車<br>倒車</div>
-    <div class="touch-btn gas" id="tGas">油門<br>加速</div>
+  <div class="touch-side right">
+    <div class="touch-btn nitro" id="tNitro">
+      <svg viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 10-12h-7z"/></svg>
+      <span>NITRO</span>
+    </div>
+    <div class="touch-row">
+      <div class="touch-btn brake" id="tBrake">
+        <svg viewBox="0 0 24 24"><rect x="6" y="5" width="12" height="14" rx="2"/><path d="M9 9h6M9 13h6"/></svg>
+        <span>BRAKE</span>
+      </div>
+      <div class="touch-btn gas" id="tGas">
+        <svg viewBox="0 0 24 24"><path d="M7 19l2-14h6l2 14z"/><path d="M10 10h4M10 14h4"/></svg>
+        <span>GAS</span>
+      </div>
+    </div>
   </div>
 </div>
 
@@ -857,6 +931,25 @@
         [-185, 25, 855], [-140, 22, 735], [-215, 20, 610], [-140, 17, 485],
         [-210, 13, 355], [-195, 9, 220], [-140, 5, 90], [-95, 2, -45], [-45, 0, -105], [-5, 0, -55]
       ]
+    },
+    {
+      id: 'highway',
+      packages: ['非法賽車', '公路車流', '警車追截', '雙層巴士', '貨車'],
+      hazards: [{type:'s_curves',range:[0.24,0.34]},{type:'blind',range:[0.62,0.70]}],
+      name: '東區走廊午夜非法狂飆',
+      sub: '非法街車賽・私家車／雙層巴士／貨車穿梭＋警車鳴笛追截',
+      laps: 3, width: 19.5, theme: 'night', biome: 'expressway', surfaceGrip: 1.02, water: false,
+      traffic: true, policeChase: true,
+      skyTop: [0.02, 0.03, 0.08], skyBot: [0.12, 0.09, 0.24], fogColor: [0.05, 0.05, 0.12], fogDensity: 0.0016,
+      sunDir: [0.25, 0.78, 0.4], sunColor: [0.90, 0.94, 1.0], groundColor: [0.07, 0.08, 0.13],
+      kerbA: [0.15, 0.85, 1.0], kerbB: [0.95, 0.95, 0.98],
+      tunnels: [[0.45, 0.56]],
+      points: [
+        [0, 6, 0], [0, 6, 150], [20, 7, 290], [85, 9, 405], [190, 12, 465],
+        [315, 14, 445], [405, 12, 345], [420, 9, 210], [360, 6, 95],
+        [395, 4, -35], [345, 2, -170], [235, 1, -265], [105, 3, -295],
+        [-25, 5, -245], [-125, 7, -155], [-160, 7, -45], [-115, 6, -10], [-55, 6, -20]
+      ]
     }
   ];
 
@@ -927,6 +1020,7 @@
     oscSub: null, oscMain: null, oscHarm: null, oscIntake: null, oscTurbo: null,
     engFilter: null, gain: null, screechGain: null, windGain: null, nitroGain: null, turboGain: null,
     waterGain: null, waterFilter: null, noiseBuf: null,
+    sirenOsc: null, sirenGain: null,
     prevGear: 1, prevThrottle: 0, shiftCutTimer: 0, popCooldown: 0,
 
     makeDistortionCurve(amount) {
@@ -1035,6 +1129,21 @@
         this.waterGain.connect(this.ctx.destination);
         wSrc.start();
 
+        // Police Pursuit Siren (hi-lo / wail modulated by proximity)
+        this.sirenOsc = this.ctx.createOscillator();
+        this.sirenOsc.type = 'triangle';
+        this.sirenOsc.frequency.value = 660;
+        const sirenFlt = this.ctx.createBiquadFilter();
+        sirenFlt.type = 'bandpass';
+        sirenFlt.frequency.value = 980;
+        sirenFlt.Q.value = 1.6;
+        this.sirenGain = this.ctx.createGain();
+        this.sirenGain.gain.value = 0;
+        this.sirenOsc.connect(sirenFlt);
+        sirenFlt.connect(this.sirenGain);
+        this.sirenGain.connect(this.ctx.destination);
+        this.sirenOsc.start();
+
         this.started = true;
       } catch (e) {}
     },
@@ -1115,6 +1224,7 @@
         this.nitroGain.gain.setTargetAtTime(0, now, 0.05);
         this.turboGain.gain.setTargetAtTime(0, now, 0.05);
         if (this.waterGain) this.waterGain.gain.setTargetAtTime(0, now, 0.05);
+        if (this.sirenGain) this.sirenGain.gain.setTargetAtTime(0, now, 0.05);
         return;
       }
 
@@ -1198,6 +1308,26 @@
         const wFreq = Math.max(380, 1650 - Math.min(1.0, wDepth) * 850 + Math.min(900, speedKmh * 4.5));
         this.waterFilter.frequency.setTargetAtTime(wFreq, now, 0.05);
         this.waterGain.gain.setTargetAtTime(wLvl, now, 0.05);
+      }
+
+      // Police pursuit siren modulated by closest police car distance
+      if (this.sirenGain && this.sirenOsc) {
+        let minP = 9999;
+        if (typeof policeCars !== 'undefined' && policeCars.length > 0 && car) {
+          for (const pc of policeCars) {
+            const d = Math.hypot(pc.pos[0] - car.pos[0], pc.pos[2] - car.pos[2]);
+            if (d < minP) minP = d;
+          }
+        }
+        if (minP < 120) {
+          const prox = Math.max(0, 1.0 - minP / 120);
+          const hiLo = Math.sin(now * 8.2) > 0 ? 860 : 640;
+          const wail = hiLo + Math.sin(now * 3.1) * 35;
+          this.sirenOsc.frequency.setTargetAtTime(wail, now, 0.025);
+          this.sirenGain.gain.setTargetAtTime(0.012 + prox * prox * 0.075, now, 0.04);
+        } else {
+          this.sirenGain.gain.setTargetAtTime(0, now, 0.06);
+        }
       }
     },
 
@@ -2535,6 +2665,391 @@
     };
   }
 
+  // Build Ultra-Detailed Realistic Traffic & Police 3D Meshes
+  function buildTrafficMeshes(vType, bodyRGB) {
+    const body = new MeshBuilder();
+    const carbon = new MeshBuilder();
+    const glass = new MeshBuilder();
+    const headLights = new MeshBuilder();
+    const tailLights = new MeshBuilder();
+    const wheel = new MeshBuilder();
+    const shadow = new MeshBuilder();
+    let sirenRed = null, sirenBlue = null;
+
+    const darkTrim = [0.09, 0.10, 0.12];
+    const intakeDark = [0.04, 0.045, 0.06];
+    const chromeCol = [0.78, 0.82, 0.88];
+    const glassCol = [0.05, 0.09, 0.16];
+    const hlCol = [0.96, 0.98, 1.0];
+    const tlCol = [1.0, 0.12, 0.15];
+
+    const addDetailedWheel = (rad, width, rimC, isCommercial = false) => {
+      const wSegs = 24;
+      const hw = width * 0.5;
+      const tireCol = [0.065, 0.068, 0.075];
+      const sideCol = [0.095, 0.10, 0.11];
+      const barrelCol = [rimC[0] * 0.55, rimC[1] * 0.55, rimC[2] * 0.55];
+      const prof = [
+        [-hw * 0.92, rad * 0.62, barrelCol],
+        [-hw,        rad * 0.90, sideCol],
+        [-hw * 0.80, rad,        tireCol],
+        [ hw * 0.80, rad,        tireCol],
+        [ hw,        rad * 0.90, sideCol],
+        [ hw * 0.92, rad * 0.62, barrelCol]
+      ];
+      const rings = [];
+      for (let i = 0; i <= wSegs; i++) {
+        const a = (i / wSegs) * Math.PI * 2;
+        const ca = Math.cos(a), sa = Math.sin(a);
+        rings.push(prof.map(([px, pr]) => [px, ca * pr, sa * pr]));
+      }
+      wheel.addSmoothLoft(rings, false, (r, p) => prof[p][2]);
+      wheel.addCylinder(0, 0, 0, rad * 0.24, width * 0.92, 12, [0.32, 0.35, 0.40]);
+      if (isCommercial) {
+        wheel.addCylinder(0, 0, 0, rad * 0.54, width * 0.72, 16, rimC);
+        for (let b = 0; b < 6; b++) {
+          const a = (b / 6) * Math.PI * 2;
+          wheel.addBeam([hw * 0.74, Math.cos(a) * rad * 0.36, Math.sin(a) * rad * 0.36],
+                        [hw * 0.78, Math.cos(a) * rad * 0.44, Math.sin(a) * rad * 0.44], 0.035, 0.035, darkTrim);
+        }
+      } else {
+        wheel.addCylinder(-0.01, 0, 0, rad * 0.52, 0.05, 16, [0.58, 0.62, 0.68]);
+        for (let s = 0; s < 5; s++) {
+          const a = (s / 5) * Math.PI * 2;
+          wheel.addBeam([hw * 0.62, Math.cos(a) * rad * 0.18, Math.sin(a) * rad * 0.18],
+                        [hw * 0.78, Math.cos(a) * rad * 0.60, Math.sin(a) * rad * 0.60], 0.028, 0.026, rimC);
+          wheel.addBeam([-hw * 0.62, Math.cos(a) * rad * 0.18, Math.sin(a) * rad * 0.18],
+                        [-hw * 0.78, Math.cos(a) * rad * 0.60, Math.sin(a) * rad * 0.60], 0.028, 0.026, rimC);
+        }
+      }
+    };
+
+    if (vType === 'bus') {
+      // Hyper-Detailed 3-Axle HK / Enviro500 Streamlined Double-Decker Bus (8.8m long, 2.46m wide, 4.0m tall)
+      const lowerBand = [bodyRGB[0] * 0.72, bodyRGB[1] * 0.72, bodyRGB[2] * 0.72];
+      const trimCol = [0.92, 0.84, 0.48];
+      const roofCol = [0.90, 0.92, 0.96];
+      const busWinNight = [0.16, 0.20, 0.26]; // Subtle warm-tinted cabin glass
+      const busStations = [
+        [-4.38, 1.14, 0.34, 1.88, 3.68, 0.06],
+        [-4.12, 1.22, 0.28, 1.92, 3.78, 0.02],
+        [-2.95, 1.23, 0.28, 1.92, 3.80, 0.00],
+        [-1.85, 1.23, 0.28, 1.92, 3.80, 0.00],
+        [ 0.20, 1.23, 0.28, 1.92, 3.80, 0.00],
+        [ 2.65, 1.23, 0.28, 1.92, 3.80, 0.00],
+        [ 4.00, 1.21, 0.28, 1.90, 3.74, 0.04],
+        [ 4.32, 1.13, 0.32, 1.84, 3.56, 0.12],
+        [ 4.44, 0.98, 0.36, 1.72, 3.26, 0.18]
+      ];
+      const busRings = busStations.map(([z, hw, yb, ymid, yt, rake]) => {
+        const archF = Math.max(0, 1 - Math.pow((z - 2.65) / 0.68, 2));
+        const archR1 = Math.max(0, 1 - Math.pow((z + 1.85) / 0.62, 2));
+        const archR2 = Math.max(0, 1 - Math.pow((z + 2.95) / 0.62, 2));
+        const arch = Math.max(archF, archR1, archR2);
+        const wLow = hw * (1 - arch * 0.24);
+        const yLow = yb + arch * 0.58;
+        return [
+          [ 0,          yb,   z],
+          [ wLow * 0.84, yb,  z],
+          [ wLow,       yLow, z],
+          [ hw,         ymid, z],
+          [ hw * 0.97,  yt,   z - rake],
+          [ 0,          yt + 0.07, z - rake],
+          [-hw * 0.97,  yt,   z - rake],
+          [-hw,         ymid, z],
+          [-wLow,       yLow, z],
+          [-wLow * 0.84, yb,  z]
+        ];
+      });
+      body.addSmoothLoft(busRings, true, (r, p) => {
+        if (p === 0 || p === 1 || p === 9) return darkTrim;
+        if (p === 5) return roofCol;
+        if (p === 2 || p === 8) return lowerBand;
+        if (r === busStations.length - 1 && (p === 3 || p === 7)) return darkTrim;
+        return bodyRGB;
+      });
+
+      // Front & Rear body caps + dark wheel-well liners + mudflaps
+      const bf = busRings[busRings.length - 1], br = busRings[0];
+      carbon.addQuad(bf[0], bf[1], bf[2], bf[5], [0,0,1], darkTrim);
+      carbon.addQuad(bf[2], bf[3], bf[4], bf[5], [0,0,1], bodyRGB);
+      carbon.addQuad(bf[0], bf[5], bf[6], bf[7], [0,0,1], bodyRGB);
+      carbon.addQuad(bf[0], bf[7], bf[8], bf[9], [0,0,1], darkTrim);
+      carbon.addQuad(br[5], br[2], br[1], br[0], [0,0,-1], lowerBand);
+      carbon.addQuad(br[5], br[4], br[3], br[2], [0,0,-1], bodyRGB);
+      carbon.addQuad(br[7], br[6], br[5], br[0], [0,0,-1], bodyRGB);
+      carbon.addQuad(br[9], br[8], br[7], br[0], [0,0,-1], lowerBand);
+      for (const wz of [-2.95, -1.85, 2.65]) {
+        for (const sd of [-1, 1]) carbon.addBox(sd * 0.98, 0.56, wz, 0.14, 0.66, 1.08, intakeDark);
+      }
+      // Rear rubber mudflaps & twin exhaust tailpipes
+      carbon.addBox(-0.98, 0.28, -3.55, 0.42, 0.34, 0.04, darkTrim);
+      carbon.addBox( 0.98, 0.28, -3.55, 0.42, 0.34, 0.04, darkTrim);
+      carbon.addBeam([-0.62, 0.24, -4.18], [-0.62, 0.24, -4.44], 0.09, 0.09, chromeCol);
+
+      // Realistic Rear End: Upper Rear Glass, Recessed Engine Cooling Louvers, License Plate & Bumper
+      glass.addQuad([-0.92, 2.48, -4.34], [0.92, 2.48, -4.34], [0.88, 3.32, -4.30], [-0.88, 3.32, -4.30], [0,0,-1], busWinNight);
+      carbon.addBox(0, 2.90, -4.33, 1.94, 0.92, 0.03, darkTrim); // Black window surround frame
+      // Engine bay service door seam + cooling louver slats
+      carbon.addBox(0, 1.12, -4.38, 1.72, 1.02, 0.03, [0.16, 0.18, 0.22]);
+      for (let lv = 0; lv < 5; lv++) {
+        carbon.addBeam([-0.68, 0.78 + lv * 0.14, -4.40], [0.68, 0.78 + lv * 0.14, -4.40], 0.035, 0.035, darkTrim);
+      }
+      // Illuminated White Rear License Plate + High-Mount 3rd Brake Light + Top Marker Lights
+      headLights.addBox(0, 1.76, -4.40, 0.48, 0.13, 0.03, [0.95, 0.96, 0.98]);
+      tailLights.addBox(0, 3.44, -4.32, 0.46, 0.06, 0.04, tlCol);
+      tailLights.addBox(-0.96, 3.60, -4.32, 0.12, 0.07, 0.04, tlCol);
+      tailLights.addBox( 0.96, 3.60, -4.32, 0.12, 0.07, 0.04, tlCol);
+      // Multi-element Rear Lamp Clusters (Red Brake + Amber Indicator + White Reverse)
+      tailLights.addBox(-1.02, 0.84, -4.38, 0.18, 0.34, 0.05, tlCol);
+      tailLights.addBox( 1.02, 0.84, -4.38, 0.18, 0.34, 0.05, tlCol);
+      headLights.addBox(-1.02, 0.56, -4.38, 0.18, 0.16, 0.05, [1.0, 0.62, 0.08]);
+      headLights.addBox( 1.02, 0.56, -4.38, 0.18, 0.16, 0.05, [1.0, 0.62, 0.08]);
+
+      // Metallic beltline stripe, heavy rubber bumpers & twin roof HVAC pods
+      body.addBeam([-1.24, 1.92, -4.34], [-1.24, 1.92, 4.24], 0.05, 0.10, trimCol);
+      body.addBeam([ 1.24, 1.92, -4.34], [ 1.24, 1.92, 4.24], 0.05, 0.10, trimCol);
+      carbon.addBeam([-1.18, 0.38, 4.40], [1.18, 0.38, 4.40], 0.22, 0.24, darkTrim);
+      carbon.addBeam([-1.18, 0.38, -4.38], [1.18, 0.38, -4.38], 0.22, 0.24, darkTrim);
+      carbon.addBox(0, 3.90, 0.9, 1.42, 0.19, 2.35, [0.80, 0.83, 0.88]);
+      carbon.addBox(0, 3.89, -1.9, 1.28, 0.16, 1.85, [0.80, 0.83, 0.88]);
+
+      // Panoramic tinted glass windows + mullions + passenger folding doors + side marker lights
+      glass.addQuad([-1.08, 1.05, 4.38], [1.08, 1.05, 4.38], [1.06, 1.82, 4.34], [-1.06, 1.82, 4.34], [0,0.1,1], busWinNight);
+      glass.addQuad([-1.06, 2.38, 4.32], [1.06, 2.38, 4.32], [1.02, 3.44, 4.18], [-1.02, 3.44, 4.18], [0,0.2,1], busWinNight);
+      for (const sd of [-1, 1]) {
+        glass.addBox(sd * 1.235, 1.42, -0.1, 0.04, 0.70, 7.5, busWinNight);
+        glass.addBox(sd * 1.225, 2.88, -0.1, 0.04, 0.98, 7.8, busWinNight);
+        for (let pz = -3.6; pz <= 3.6; pz += 1.44) {
+          carbon.addBox(sd * 1.24, 2.88, pz, 0.05, 1.00, 0.07, darkTrim);
+          carbon.addBox(sd * 1.24, 1.42, pz, 0.05, 0.72, 0.07, darkTrim);
+        }
+        // Subtle amber side clearance lights
+        for (const mz of [-3.4, 0.2, 3.4]) {
+          headLights.addBox(sd * 1.24, 0.44, mz, 0.04, 0.06, 0.14, [1.0, 0.65, 0.08]);
+        }
+        // Long-arm coach side mirrors
+        carbon.addBeam([sd * 1.18, 1.58, 4.22], [sd * 1.40, 1.62, 4.38], 0.04, 0.04, darkTrim);
+        carbon.addBox(sd * 1.40, 1.54, 4.38, 0.10, 0.34, 0.14, darkTrim);
+      }
+
+      // Amber LED route board + twin projector headlights
+      headLights.addBox(0, 2.16, 4.34, 1.32, 0.18, 0.05, [1.0, 0.68, 0.12]);
+      headLights.addBeam([-1.06, 0.62, 4.40], [-0.74, 0.60, 4.41], 0.06, 0.13, hlCol);
+      headLights.addBeam([ 0.74, 0.60, 4.41], [ 1.06, 0.62, 4.40], 0.06, 0.13, hlCol);
+      addDetailedWheel(0.48, 0.32, [0.76, 0.79, 0.84], true);
+      shadow.addQuad([-1.68, 0.025, -4.75], [1.68, 0.025, -4.75], [1.68, 0.025, 4.75], [-1.68, 0.025, 4.75], [0,1,0], [1,1,1], [0,0], [1,0], [1,1], [0,1]);
+
+    } else if (vType === 'truck') {
+      // Heavy Cab-Over Cargo Lorry with Aerodynamic Roof Deflector, Radiator Grille & Ribbed Box
+      const cabStations = [
+        [1.42, 1.10, 0.36, 1.42, 2.48, 0.00],
+        [2.25, 1.12, 0.34, 1.44, 2.48, 0.00],
+        [3.02, 1.08, 0.36, 1.42, 2.42, 0.08],
+        [3.24, 1.00, 0.40, 1.30, 2.15, 0.18]
+      ];
+      const cabRings = cabStations.map(([z, hw, yb, ymid, yt, rake]) => {
+        const archF = Math.max(0, 1 - Math.pow((z - 2.25) / 0.66, 2));
+        const wLow = hw * (1 - archF * 0.24);
+        const yLow = yb + archF * 0.52;
+        return [
+          [ 0,         yb,   z],
+          [ wLow*0.85, yb,   z],
+          [ wLow,      yLow, z],
+          [ hw,        ymid, z],
+          [ hw * 0.94, yt,   z - rake],
+          [ 0,         yt + 0.04, z - rake],
+          [-hw * 0.94, yt,   z - rake],
+          [-hw,        ymid, z],
+          [-wLow,      yLow, z],
+          [-wLow*0.85, yb,   z]
+        ];
+      });
+      body.addSmoothLoft(cabRings, true, (r, p) => (p === 0 || p === 1 || p === 9) ? darkTrim : bodyRGB);
+      const cf = cabRings[cabRings.length - 1], cr = cabRings[0];
+      carbon.addQuad(cf[0], cf[1], cf[2], cf[5], [0,0,1], intakeDark);
+      carbon.addQuad(cf[2], cf[3], cf[4], cf[5], [0,0,1], bodyRGB);
+      carbon.addQuad(cf[0], cf[5], cf[6], cf[7], [0,0,1], bodyRGB);
+      carbon.addQuad(cf[0], cf[7], cf[8], cf[9], [0,0,1], intakeDark);
+      carbon.addQuad(cr[5], cr[2], cr[1], cr[0], [0,0,-1], darkTrim);
+      carbon.addQuad(cr[5], cr[4], cr[3], cr[2], [0,0,-1], bodyRGB);
+      carbon.addQuad(cr[7], cr[6], cr[5], cr[0], [0,0,-1], bodyRGB);
+      carbon.addQuad(cr[9], cr[8], cr[7], cr[0], [0,0,-1], darkTrim);
+
+      // Sloped Roof Aero Fairing bridging cab to cargo box
+      body.addSmoothLoft([
+        [[-0.98, 2.48, 2.75], [0, 2.52, 2.75], [0.98, 2.48, 2.75]],
+        [[-1.08, 2.95, 2.10], [0, 3.00, 2.10], [1.08, 2.95, 2.10]],
+        [[-1.14, 3.22, 1.42], [0, 3.25, 1.42], [1.14, 3.22, 1.42]]
+      ], false, () => bodyRGB);
+
+      // Multi-slat Front Radiator Grille + Heavy Bumper + Cab Glass + Twin Commercial Mirrors
+      carbon.addBox(0, 0.96, 3.18, 1.56, 0.56, 0.14, intakeDark);
+      for (let g = 0; g < 3; g++) {
+        carbon.addBeam([-0.68, 0.80 + g * 0.16, 3.26], [0.68, 0.80 + g * 0.16, 3.26], 0.04, 0.04, chromeCol);
+      }
+      carbon.addBox(0, 0.42, 3.26, 2.24, 0.28, 0.22, darkTrim);
+      glass.addQuad([-0.94, 1.46, 3.12], [0.94, 1.46, 3.12], [0.88, 2.24, 2.96], [-0.88, 2.24, 2.96], [0,0.2,1], glassCol);
+      for (const sd of [-1, 1]) {
+        glass.addBox(sd * 1.10, 1.82, 2.38, 0.05, 0.66, 1.08, glassCol);
+        carbon.addBeam([sd * 1.08, 2.10, 2.86], [sd * 1.28, 2.12, 2.94], 0.04, 0.04, darkTrim);
+        carbon.addBeam([sd * 1.08, 1.62, 2.86], [sd * 1.28, 1.65, 2.94], 0.04, 0.04, darkTrim);
+        carbon.addBox(sd * 1.28, 1.88, 2.94, 0.10, 0.44, 0.14, darkTrim);
+      }
+
+      // Detailed Ribbed Cargo Container + Aluminum Corner Rails + Chassis + Underride Guard
+      const boxCol = [0.92, 0.93, 0.96];
+      const railCol = [0.76, 0.80, 0.85];
+      body.addBox(0, 2.02, -1.05, 2.36, 2.42, 4.76, boxCol);
+      for (const sd of [-1, 1]) {
+        body.addBeam([sd * 1.18, 3.23, -3.44], [sd * 1.18, 3.23, 1.34], 0.08, 0.08, railCol);
+        body.addBeam([sd * 1.18, 0.82, -3.44], [sd * 1.18, 0.82, 1.34], 0.08, 0.08, railCol);
+        for (let rz = -3.0; rz <= 1.0; rz += 0.95) {
+          body.addBox(sd * 1.19, 2.02, rz, 0.04, 2.32, 0.06, [0.84, 0.86, 0.90]);
+        }
+        // Side underride safety rails
+        carbon.addBeam([sd * 1.08, 0.46, -1.35], [sd * 1.08, 0.46, 1.25], 0.06, 0.08, railCol);
+        carbon.addBeam([sd * 1.08, 0.64, -1.35], [sd * 1.08, 0.64, 1.25], 0.06, 0.08, railCol);
+      }
+      carbon.addBox(0, 0.60, -0.45, 1.86, 0.34, 6.20, darkTrim);
+      carbon.addBox(0, 0.44, -3.46, 2.26, 0.20, 0.16, [0.88, 0.20, 0.20]);
+      // Rear roll-up door seams & locking bars
+      carbon.addBox(0, 2.02, -3.44, 2.22, 2.24, 0.04, [0.82, 0.84, 0.88]);
+      carbon.addBeam([-0.36, 0.92, -3.46], [-0.36, 3.12, -3.46], 0.04, 0.04, chromeCol);
+      carbon.addBeam([ 0.36, 0.92, -3.46], [ 0.36, 3.12, -3.46], 0.04, 0.04, chromeCol);
+
+      headLights.addBeam([-1.02, 0.56, 3.28], [-0.70, 0.56, 3.29], 0.06, 0.14, hlCol);
+      headLights.addBeam([ 0.70, 0.56, 3.29], [ 1.02, 0.56, 3.28], 0.06, 0.14, hlCol);
+      tailLights.addBox(-0.88, 0.64, -3.48, 0.38, 0.16, 0.06, tlCol);
+      tailLights.addBox( 0.88, 0.64, -3.48, 0.38, 0.16, 0.06, tlCol);
+      addDetailedWheel(0.46, 0.30, [0.74, 0.77, 0.82], true);
+      shadow.addQuad([-1.6, 0.025, -3.75], [1.6, 0.025, -3.75], [1.6, 0.025, 3.55], [-1.6, 0.025, 3.55], [0,1,0], [1,1,1], [0,0], [1,0], [1,1], [0,1]);
+
+    } else {
+      // Sleek Sculpted 4-Door Sports Sedan OR Police Highway Interceptor
+      const isPol = (vType === 'police');
+      const mainCol = isPol ? [0.96, 0.97, 0.99] : bodyRGB;
+      const accentCol = isPol ? [0.08, 0.18, 0.42] : [bodyRGB[0] * 0.82, bodyRGB[1] * 0.82, bodyRGB[2] * 0.82];
+      const stations = [
+        [-2.14, 0.82, 0.28, 0.62, 0.72, 0.00],
+        [-1.88, 0.91, 0.22, 0.72, 0.82, 0.04],
+        [-1.34, 0.94, 0.20, 0.75, 0.84, 0.08],
+        [-0.65, 0.91, 0.19, 0.73, 0.80, 0.01],
+        [ 0.15, 0.90, 0.19, 0.72, 0.79, 0.00],
+        [ 0.88, 0.91, 0.20, 0.71, 0.78, 0.03],
+        [ 1.32, 0.92, 0.20, 0.70, 0.76, 0.07],
+        [ 1.82, 0.88, 0.20, 0.62, 0.68, 0.02],
+        [ 2.16, 0.76, 0.21, 0.50, 0.54, 0.00]
+      ];
+      const sRings = stations.map(([z, hw, yb, ybelt, ycr, flare]) => {
+        const archF = Math.max(0, 1 - Math.pow((z - 1.32) / 0.48, 2));
+        const archR = Math.max(0, 1 - Math.pow((z + 1.32) / 0.50, 2));
+        const arch = Math.max(archF, archR);
+        const wFull = hw + flare;
+        const wLow = wFull * (1 - arch * 0.30);
+        const ySide = yb + 0.13 + arch * 0.29;
+        return [
+          [ 0,            yb,    z],
+          [ wLow * 0.78,  yb,    z],
+          [ wLow,         ySide, z],
+          [ wFull * 0.96, ybelt, z],
+          [ hw * 0.76,    ycr,   z],
+          [ 0,            ycr + 0.02, z],
+          [-hw * 0.76,    ycr,   z],
+          [-wFull * 0.96, ybelt, z],
+          [-wLow,         ySide, z],
+          [-wLow * 0.78,  yb,    z]
+        ];
+      });
+      body.addSmoothLoft(sRings, true, (r, p) => {
+        if (p === 0 || p === 1 || p === 9) return darkTrim;
+        if (isPol && (r >= 2 && r <= 5) && (p === 2 || p === 3 || p === 7 || p === 8)) return accentCol;
+        return mainCol;
+      });
+      const sf = sRings[sRings.length - 1], sr = sRings[0];
+      carbon.addQuad(sf[0], sf[1], sf[2], sf[5], [0,0.2,1], intakeDark);
+      carbon.addQuad(sf[2], sf[3], sf[4], sf[5], [0,0.2,1], intakeDark);
+      carbon.addQuad(sf[0], sf[5], sf[6], sf[7], [0,0.2,1], intakeDark);
+      carbon.addQuad(sf[0], sf[7], sf[8], sf[9], [0,0.2,1], intakeDark);
+      carbon.addQuad(sr[5], sr[2], sr[1], sr[0], [0,0,-1], darkTrim);
+      carbon.addQuad(sr[5], sr[4], sr[3], sr[2], [0,0,-1], darkTrim);
+      carbon.addQuad(sr[7], sr[6], sr[5], sr[0], [0,0,-1], darkTrim);
+      carbon.addQuad(sr[9], sr[8], sr[7], sr[0], [0,0,-1], darkTrim);
+      for (const wz of [-1.32, 1.32]) {
+        for (const sd of [-1, 1]) carbon.addBox(sd * 0.74, 0.42, wz, 0.10, 0.44, 0.72, intakeDark);
+      }
+
+      // Sculpted Fastback Glass Greenhouse & Roof Pillars
+      const cStations = [
+        [-1.48, 0.56, 0.80, 0.84],
+        [-0.96, 0.65, 0.78, 1.15],
+        [-0.36, 0.68, 0.76, 1.24],
+        [ 0.24, 0.67, 0.75, 1.22],
+        [ 0.82, 0.59, 0.72, 0.82]
+      ];
+      const cRings = cStations.map(([z, hw, yb, yt]) => [
+        [ hw,       yb, z],
+        [ hw * 0.82, (yb + yt) * 0.55, z],
+        [ hw * 0.44, yt - 0.02, z],
+        [ 0,        yt, z],
+        [-hw * 0.44, yt - 0.02, z],
+        [-hw * 0.82, (yb + yt) * 0.55, z],
+        [-hw,       yb, z]
+      ]);
+      glass.addSmoothLoft(cRings, false, (r) => (r === 1 || r === 2 || r === 3) ? glassCol : [0.07, 0.11, 0.17]);
+      // Painted roof cap over glass greenhouse
+      body.addSmoothLoft([
+        [[-0.50, 1.14, -0.92], [0, 1.17, -0.92], [0.50, 1.14, -0.92]],
+        [[-0.54, 1.23, -0.35], [0, 1.26, -0.35], [0.54, 1.23, -0.35]],
+        [[-0.52, 1.21,  0.22], [0, 1.24,  0.22], [0.52, 1.21,  0.22]]
+      ], false, () => mainCol);
+
+      // Side mirrors, front splitter, rear diffuser & dual exhausts
+      for (const sd of [-1, 1]) {
+        carbon.addBeam([sd * 0.84, 0.78, 0.48], [sd * 1.02, 0.84, 0.44], 0.035, 0.03, darkTrim);
+        body.addBeam([sd * 1.00, 0.84, 0.48], [sd * 1.04, 0.84, 0.34], 0.12, 0.07, mainCol);
+        carbon.addBeam([sd * 0.90, 0.19, 0.86], [sd * 0.90, 0.19, -0.86], 0.10, 0.04, darkTrim);
+      }
+      carbon.addBeam([-0.80, 0.24, -2.14], [0.80, 0.24, -2.14], 0.18, 0.08, darkTrim);
+      carbon.addBeam([-0.46, 0.28, -2.06], [-0.46, 0.28, -2.20], 0.08, 0.08, chromeCol);
+      carbon.addBeam([ 0.46, 0.28, -2.06], [ 0.46, 0.28, -2.20], 0.08, 0.08, chromeCol);
+
+      if (isPol) {
+        // Steel interceptor push-bar & aerodynamic roof lightbar mount
+        carbon.addBeam([-0.55, 0.36, 2.24], [0.55, 0.36, 2.24], 0.07, 0.07, darkTrim);
+        carbon.addBeam([-0.55, 0.56, 2.22], [0.55, 0.56, 2.22], 0.06, 0.06, darkTrim);
+        carbon.addBeam([-0.46, 0.26, 2.24], [-0.46, 0.62, 2.20], 0.06, 0.06, darkTrim);
+        carbon.addBeam([ 0.46, 0.26, 2.24], [ 0.46, 0.62, 2.20], 0.06, 0.06, darkTrim);
+        carbon.addBox(0, 1.30, -0.15, 0.24, 0.08, 0.22, darkTrim);
+        const sr = new MeshBuilder();
+        sr.addBox(-0.34, 1.32, -0.15, 0.48, 0.10, 0.22, [1.0, 0.12, 0.14]);
+        sirenRed = sr.upload();
+        const sb = new MeshBuilder();
+        sb.addBox(0.34, 1.32, -0.15, 0.48, 0.10, 0.22, [0.12, 0.48, 1.0]);
+        sirenBlue = sb.upload();
+      }
+
+      headLights.addBeam([-0.74, 0.52, 2.02], [-0.50, 0.46, 2.14], 0.08, 0.05, hlCol);
+      headLights.addBeam([ 0.74, 0.52, 2.02], [ 0.50, 0.46, 2.14], 0.08, 0.05, hlCol);
+      tailLights.addBeam([-0.78, 0.64, -2.10], [-0.36, 0.65, -2.14], 0.06, 0.06, tlCol);
+      tailLights.addBeam([ 0.36, 0.65, -2.14], [ 0.78, 0.64, -2.10], 0.06, 0.06, tlCol);
+      addDetailedWheel(0.35, 0.24, [0.76, 0.80, 0.85], false);
+      shadow.addQuad([-1.25, 0.025, -2.4], [1.25, 0.025, -2.4], [1.25, 0.025, 2.45], [-1.25, 0.025, 2.45], [0,1,0], [1,1,1], [0,0], [1,0], [1,1], [0,1]);
+    }
+
+    return {
+      body: body.upload(),
+      carbon: carbon.upload(),
+      glass: glass.upload(),
+      headLights: headLights.upload(),
+      tailLights: tailLights.upload(),
+      wheel: wheel.upload(),
+      shadow: shadow.upload(),
+      sirenRed,
+      sirenBlue
+    };
+  }
+
   // Build Track Geometry with Zero-Clipping Proximity Checks, 3D Kerbs, Retaining Embankments & Detailed Streetscape
   function buildTrackMeshes(track) {
     const road = new MeshBuilder();
@@ -3049,6 +3564,8 @@
   let currentTrack = null;
   let trackMeshes = null;
   let cars = [];
+  let trafficCars = [];
+  let policeCars = [];
   let garageCarMeshes = null;
   let cameraMode = 0;
   let racePhase = 'menu';
@@ -3290,6 +3807,83 @@
     }
     cars.push(playerCar);
 
+    trafficCars = [];
+    policeCars = [];
+    if (currentTrack.def.traffic) {
+      const lanes = [-6.6, -2.2, 2.2, 6.6];
+      const sedanColors = [
+        [0.78, 0.80, 0.84], [0.92, 0.93, 0.95], [0.18, 0.20, 0.24],
+        [0.14, 0.26, 0.48], [0.76, 0.14, 0.18], [0.42, 0.45, 0.48]
+      ];
+      const busColors = [[0.78, 0.68, 0.44], [0.84, 0.18, 0.20], [0.92, 0.74, 0.12]];
+      const truckColors = [[0.20, 0.38, 0.68], [0.75, 0.28, 0.12], [0.24, 0.46, 0.32]];
+      const meshCache = {};
+      const getCachedTrafficMesh = (vt, cIdx, col) => {
+        const k = vt + '_' + cIdx;
+        if (!meshCache[k]) meshCache[k] = buildTrafficMeshes(vt, col);
+        return meshCache[k];
+      };
+      const tCount = 48;
+      for (let i = 0; i < tCount; i++) {
+        // Keep the immediate starting grid clear, pack dense traffic from +18 nodes onward
+        const tIdx = Math.floor(20 + (i / Math.max(1, tCount - 1)) * (n - 52));
+        const lane = lanes[(i * 3 + (i % 2)) % lanes.length];
+        const mod = i % 5;
+        const vType = mod === 0 ? 'bus' : (mod === 2 ? 'truck' : 'sedan');
+        const cIdx = vType === 'bus' ? (i % busColors.length) : (vType === 'truck' ? (i % truckColors.length) : (i % sedanColors.length));
+        const col = vType === 'bus' ? busColors[cIdx] : (vType === 'truck' ? truckColors[cIdx] : sedanColors[cIdx]);
+        const targetSpd = vType === 'bus' ? 16.0 : (vType === 'truck' ? 17.5 : (21.5 + (i % 5) * 2.1));
+        const nd = currentTrack.nodes[tIdx];
+        const wheelOff = vType === 'bus'
+          ? [[-1.16,0.48,2.65,true],[1.16,0.48,2.65,true],[-1.16,0.48,-1.85,false],[1.16,0.48,-1.85,false],[-1.16,0.48,-2.95,false],[1.16,0.48,-2.95,false]]
+          : (vType === 'truck'
+            ? [[-1.10,0.46,2.25,true],[1.10,0.46,2.25,true],[-1.10,0.46,-2.15,false],[1.10,0.46,-2.15,false]]
+            : [[-0.88,0.35,1.32,true],[0.88,0.35,1.32,true],[-0.88,0.35,-1.32,false],[0.88,0.35,-1.32,false]]);
+        trafficCars.push({
+          id: 100 + i, vType, isTraffic: true,
+          pos: [nd.pos[0] + nd.right[0] * lane, nd.pos[1], nd.pos[2] + nd.right[2] * lane],
+          vel: [0, 0, 0], speed: targetSpd * 0.8, targetSpeed: targetSpd,
+          lane, targetLane: lane, laneCooldown: 1.5 + Math.random() * 3.0,
+          yaw: Math.atan2(nd.fwd[0], nd.fwd[2]), pitch: 0, roll: 0,
+          steerAngle: 0, wheelSpin: 0, braking: false,
+          trackIdx: tIdx, damage: 0,
+          halfLen: vType === 'bus' ? 4.4 : (vType === 'truck' ? 3.4 : 2.15),
+          colRadius: vType === 'bus' ? 1.35 : (vType === 'truck' ? 1.28 : 1.0),
+          wheelOffsets: wheelOff,
+          meshes: getCachedTrafficMesh(vType, cIdx, col)
+        });
+      }
+    }
+
+    if (currentTrack.def.policeChase) {
+      const polMesh = buildTrafficMeshes('police', [0.95, 0.96, 0.98]);
+      for (let i = 0; i < 3; i++) {
+        const pIdx = (playerStart - 9 - i * 7 + n) % n;
+        const lane = i === 0 ? -3.2 : (i === 1 ? 3.2 : 0.0);
+        const nd = currentTrack.nodes[pIdx];
+        policeCars.push({
+          id: 200 + i, vType: 'police', isPolice: true,
+          pos: [nd.pos[0] + nd.right[0] * lane, nd.pos[1], nd.pos[2] + nd.right[2] * lane],
+          vel: [0, 0, 0], speed: 0, yaw: Math.atan2(nd.fwd[0], nd.fwd[2]),
+          angularVel: 0, pitch: 0, roll: 0, steerAngle: 0, wheelSpin: 0,
+          braking: false, trackIdx: pIdx, aiLane: lane, damage: 0,
+          halfLen: 2.25, colRadius: 1.05,
+          meshes: polMesh
+        });
+      }
+    }
+
+    const pNode0 = currentTrack.nodes[playerStart];
+    camPos = [
+      playerCar.pos[0] - pNode0.fwd[0] * 7.2,
+      playerCar.pos[1] + 2.85,
+      playerCar.pos[2] - pNode0.fwd[2] * 7.2
+    ];
+    camTarget = [
+      playerCar.pos[0] + pNode0.fwd[0] * 9,
+      playerCar.pos[1] + 1.0,
+      playerCar.pos[2] + pNode0.fwd[2] * 9
+    ];
     racePhase = 'countdown';
     countdownTimer = 3.4;
     lastBeepSec = 4;
@@ -3856,6 +4450,180 @@
     }
   }
 
+  function stepTrafficVehicle(tc, dt) {
+    const nodes = currentTrack.nodes;
+    const n = currentTrack.total;
+    const halfW = currentTrack.def.width * 0.5;
+    tc.trackIdx = closestTrackNode(tc.pos, tc.trackIdx);
+    const node = nodes[tc.trackIdx];
+    const nextNode = nodes[(tc.trackIdx + 1) % n];
+    const lookNode = nodes[(tc.trackIdx + 5) % n];
+
+    // Dynamic lane changing & overtaking when blocked by slower buses/trucks
+    tc.laneCooldown -= dt;
+    let desiredSpd = tc.targetSpeed;
+    let blockedAhead = false;
+    for (const other of trafficCars) {
+      if (other === tc) continue;
+      if (Math.abs(other.lane - tc.lane) > 1.9) continue;
+      const dx = other.pos[0] - tc.pos[0], dz = other.pos[2] - tc.pos[2];
+      const d = Math.hypot(dx, dz);
+      if (d < 28 && d > 1) {
+        const fwdX = Math.sin(tc.yaw), fwdZ = Math.cos(tc.yaw);
+        if ((dx * fwdX + dz * fwdZ) / d > 0.85) {
+          blockedAhead = true;
+          desiredSpd = Math.min(desiredSpd, Math.max(8, other.speed * 0.90));
+          if (d < 13) desiredSpd = 0;
+        }
+      }
+    }
+    if (blockedAhead && tc.vType === 'sedan' && tc.laneCooldown <= 0) {
+      const lanes = [-6.6, -2.2, 2.2, 6.6];
+      const cand = lanes.filter(l => Math.abs(l - tc.targetLane) > 1.5 && Math.abs(l - tc.targetLane) < 5.0);
+      for (const nl of cand) {
+        let clear = true;
+        for (const other of trafficCars) {
+          if (other === tc) continue;
+          if (Math.abs(other.lane - nl) < 2.0) {
+            const d = Math.hypot(other.pos[0] - tc.pos[0], other.pos[2] - tc.pos[2]);
+            if (d < 22) { clear = false; break; }
+          }
+        }
+        if (clear) { tc.targetLane = nl; tc.laneCooldown = 3.5 + Math.random() * 3.0; break; }
+      }
+    }
+    tc.lane += (tc.targetLane - tc.lane) * Math.min(1, dt * 2.2);
+
+    tc.braking = tc.speed > desiredSpd + 1.5;
+    tc.speed += (desiredSpd - tc.speed) * Math.min(1, dt * (tc.braking ? 3.5 : 1.6));
+
+    const tx = lookNode.pos[0] + lookNode.right[0] * tc.lane;
+    const tz = lookNode.pos[2] + lookNode.right[2] * tc.lane;
+    const desiredYaw = Math.atan2(tx - tc.pos[0], tz - tc.pos[2]);
+    let angleDiff = desiredYaw - tc.yaw;
+    while (angleDiff > Math.PI) angleDiff -= Math.PI * 2;
+    while (angleDiff < -Math.PI) angleDiff += Math.PI * 2;
+    tc.steerAngle = Math.max(-0.45, Math.min(0.45, angleDiff * 1.8));
+    tc.yaw += angleDiff * Math.min(1, dt * 5.2);
+
+    const fx = Math.sin(tc.yaw), fz = Math.cos(tc.yaw);
+    tc.vel[0] = fx * tc.speed;
+    tc.vel[2] = fz * tc.speed;
+    tc.pos[0] += tc.vel[0] * dt;
+    tc.pos[2] += tc.vel[2] * dt;
+
+    const segDx = nextNode.pos[0] - node.pos[0], segDz = nextNode.pos[2] - node.pos[2];
+    const tSeg = Math.max(0, Math.min(1, ((tc.pos[0]-node.pos[0])*segDx + (tc.pos[2]-node.pos[2])*segDz) / (segDx*segDx + segDz*segDz || 1)));
+    tc.pos[1] = node.pos[1] + (nextNode.pos[1] - node.pos[1]) * tSeg + 0.025;
+    tc.pitch = -Math.atan2(nextNode.pos[1] - node.pos[1], Math.hypot(segDx, segDz) || 1);
+    tc.wheelSpin += tc.speed * dt * 2.4;
+
+    const curLat = (tc.pos[0] - node.pos[0]) * node.right[0] + (tc.pos[2] - node.pos[2]) * node.right[2];
+    if (Math.abs(curLat) > halfW - 0.8) {
+      const sign = Math.sign(curLat);
+      tc.pos[0] -= node.right[0] * sign * (Math.abs(curLat) - (halfW - 0.8));
+      tc.pos[2] -= node.right[2] * sign * (Math.abs(curLat) - (halfW - 0.8));
+    }
+  }
+
+  function stepPoliceCar(pc, dt) {
+    const nodes = currentTrack.nodes;
+    const n = currentTrack.total;
+    const halfW = currentTrack.def.width * 0.5;
+    const player = cars[cars.length - 1];
+    pc.trackIdx = closestTrackNode(pc.pos, pc.trackIdx);
+
+    // Re-engage from behind if player outruns police by > 135m
+    if (player) {
+      const dToPlayer = Math.hypot(player.pos[0] - pc.pos[0], player.pos[2] - pc.pos[2]);
+      let idxDiff = (player.trackIdx - pc.trackIdx + n) % n;
+      if (idxDiff > n * 0.5) idxDiff -= n;
+      if (dToPlayer > 135 && idxDiff > 16) {
+        const spawnIdx = (player.trackIdx - 14 + n) % n;
+        const snd = nodes[spawnIdx];
+        const lane = pc.id % 2 === 0 ? -3.5 : 3.5;
+        pc.pos[0] = snd.pos[0] + snd.right[0] * lane;
+        pc.pos[1] = snd.pos[1];
+        pc.pos[2] = snd.pos[2] + snd.right[2] * lane;
+        pc.trackIdx = spawnIdx;
+        pc.yaw = Math.atan2(snd.fwd[0], snd.fwd[2]);
+        pc.speed = Math.max(28, player.speed * 1.05);
+      }
+    }
+
+    const node = nodes[pc.trackIdx];
+    const nextNode = nodes[(pc.trackIdx + 1) % n];
+
+    // Scan upcoming corner speed
+    let minSafeV = 96;
+    for (let k = 2; k <= 16; k += 2) {
+      const nd = nodes[(pc.trackIdx + k) % n];
+      const c = Math.abs(nd.curv);
+      const R = (6.0 * Math.max(3.0, nd.segLen)) / Math.max(0.025, c);
+      const vc = Math.sqrt(32.0 * R);
+      if (vc < minSafeV) minSafeV = vc;
+    }
+
+    // Target player's lane when close, while weaving around traffic buses/trucks
+    let targetLane = 0;
+    let distToPlayer = 999;
+    if (player) {
+      distToPlayer = Math.hypot(player.pos[0] - pc.pos[0], player.pos[2] - pc.pos[2]);
+      const pNode = nodes[player.trackIdx];
+      const pLat = (player.pos[0] - pNode.pos[0]) * pNode.right[0] + (player.pos[2] - pNode.pos[2]) * pNode.right[2];
+      targetLane = Math.max(-(halfW - 2.2), Math.min(halfW - 2.2, pLat + (pc.id % 2 === 0 ? -1.4 : 1.4)));
+    }
+    for (const tc of trafficCars) {
+      const dx = tc.pos[0] - pc.pos[0], dz = tc.pos[2] - pc.pos[2];
+      const d = Math.hypot(dx, dz);
+      if (d < 22 && d > 1.5) {
+        const fx = Math.sin(pc.yaw), fz = Math.cos(pc.yaw);
+        if ((dx * fx + dz * fz) / d > 0.82) {
+          const tLat = (tc.pos[0] - node.pos[0]) * node.right[0] + (tc.pos[2] - node.pos[2]) * node.right[2];
+          targetLane = tLat > 0 ? tLat - 4.2 : tLat + 4.2;
+          break;
+        }
+      }
+    }
+    pc.aiLane += (targetLane - pc.aiLane) * Math.min(1, dt * 4.5);
+
+    const lookNode = nodes[(pc.trackIdx + 6) % n];
+    const tx = lookNode.pos[0] + lookNode.right[0] * pc.aiLane;
+    const tz = lookNode.pos[2] + lookNode.right[2] * pc.aiLane;
+    const desiredYaw = Math.atan2(tx - pc.pos[0], tz - pc.pos[2]);
+    let angleDiff = desiredYaw - pc.yaw;
+    while (angleDiff > Math.PI) angleDiff -= Math.PI * 2;
+    while (angleDiff < -Math.PI) angleDiff += Math.PI * 2;
+    pc.steerAngle = Math.max(-0.5, Math.min(0.5, angleDiff * 2.4));
+    pc.yaw += (angleDiff * Math.min(1, dt * 6.5)) + pc.angularVel * dt;
+    pc.angularVel *= Math.exp(-5.0 * dt);
+
+    let desiredSpd = Math.min(minSafeV, player ? Math.max(36, player.speed * 1.14 + 6) : 58);
+    if (distToPlayer < 12) desiredSpd = Math.min(minSafeV, (player ? player.speed * 1.04 : 45));
+    pc.braking = pc.speed > desiredSpd + 3;
+    pc.speed += (desiredSpd - pc.speed) * Math.min(1, dt * (pc.braking ? 3.2 : 1.9));
+
+    const fx = Math.sin(pc.yaw), fz = Math.cos(pc.yaw);
+    pc.vel[0] = fx * pc.speed;
+    pc.vel[2] = fz * pc.speed;
+    pc.pos[0] += pc.vel[0] * dt;
+    pc.pos[2] += pc.vel[2] * dt;
+
+    const segDx = nextNode.pos[0] - node.pos[0], segDz = nextNode.pos[2] - node.pos[2];
+    const tSeg = Math.max(0, Math.min(1, ((pc.pos[0]-node.pos[0])*segDx + (pc.pos[2]-node.pos[2])*segDz) / (segDx*segDx + segDz*segDz || 1)));
+    pc.pos[1] = node.pos[1] + (nextNode.pos[1] - node.pos[1]) * tSeg + 0.025;
+    pc.pitch = -Math.atan2(nextNode.pos[1] - node.pos[1], Math.hypot(segDx, segDz) || 1);
+    pc.roll = -pc.steerAngle * Math.min(1, pc.speed / 45) * 0.06;
+    pc.wheelSpin += pc.speed * dt * 2.6;
+
+    const curLat = (pc.pos[0] - node.pos[0]) * node.right[0] + (pc.pos[2] - node.pos[2]) * node.right[2];
+    if (Math.abs(curLat) > halfW - 0.6) {
+      const sign = Math.sign(curLat);
+      pc.pos[0] -= node.right[0] * sign * (Math.abs(curLat) - (halfW - 0.6));
+      pc.pos[2] -= node.right[2] * sign * (Math.abs(curLat) - (halfW - 0.6));
+    }
+  }
+
   function handleCarCollisions() {
     const offsets = [-1.38, 0.0, 1.38]; // Rear bumper/wheels, center, front bumper/wheels
     const radius = 1.02;
@@ -3913,6 +4681,63 @@
         }
       }
     }
+
+    // Collisions against Highway Traffic & Police Interceptors
+    const obstacles = [...trafficCars, ...policeCars];
+    if (obstacles.length > 0) {
+      for (const a of cars) {
+        const afx = Math.sin(a.yaw), afz = Math.cos(a.yaw);
+        for (const b of obstacles) {
+          if (Math.abs(a.pos[0]-b.pos[0]) > 9.0 || Math.abs(a.pos[2]-b.pos[2]) > 9.0) continue;
+          const bfx = Math.sin(b.yaw), bfz = Math.cos(b.yaw);
+          const minDist = 1.02 + (b.colRadius || 1.0);
+          const bOff = b.halfLen ? [-b.halfLen * 0.65, 0, b.halfLen * 0.65] : [-1.35, 0, 1.35];
+          let hit = false;
+          for (const oa of [-1.35, 0, 1.35]) {
+            if (hit) break;
+            const ax = a.pos[0] + afx * oa, az = a.pos[2] + afz * oa;
+            for (const ob of bOff) {
+              const bx = b.pos[0] + bfx * ob, bz = b.pos[2] + bfz * ob;
+              const dx = bx - ax, dz = bz - az;
+              const d = Math.hypot(dx, dz);
+              if (d > 0.005 && d < minDist) {
+                const nx = dx / d, nz = dz / d;
+                const overlap = minDist - d;
+                const bMassFactor = (b.vType === 'bus' || b.vType === 'truck') ? 0.15 : 0.45;
+                a.pos[0] -= nx * overlap * (1 - bMassFactor);
+                a.pos[2] -= nz * overlap * (1 - bMassFactor);
+                b.pos[0] += nx * overlap * bMassFactor;
+                b.pos[2] += nz * overlap * bMassFactor;
+
+                const relVx = b.vel[0] - a.vel[0], relVz = b.vel[2] - a.vel[2];
+                const sepVel = relVx * nx + relVz * nz;
+                if (sepVel < 0) {
+                  const imp = sepVel * 0.78;
+                  a.vel[0] += nx * imp * (1 - bMassFactor * 0.5);
+                  a.vel[2] += nz * imp * (1 - bMassFactor * 0.5);
+                  a.speed = Math.hypot(a.vel[0], a.vel[2]);
+                  const impactMag = Math.abs(sepVel);
+                  if (impactMag > 6.0) {
+                    const hitDmg = Math.min(38, (impactMag - 5.0) * (b.vType === 'bus' || b.vType === 'truck' ? 1.55 : 1.1));
+                    const sideA = (afx * nz - afz * nx) >= 0 ? 1 : -1;
+                    applyCarDamage(a, hitDmg, sideA);
+                  }
+                  if (impactMag > 4.0) {
+                    if (a.isPlayer) { SoundEngine.impact(Math.min(1, impactMag / 28)); rumbleGamepad(0.5, 0.85, 160); }
+                    const cx = (ax + bx) * 0.5, cz = (az + bz) * 0.5;
+                    for (let k = 0; k < 5; k++) {
+                      spawnParticle(cx, a.pos[1] + 0.5, cz, (Math.random()-0.5)*8, 2+Math.random()*3.5, (Math.random()-0.5)*8, 0.30, 0.20, [1.0, 0.75, 0.2], true);
+                    }
+                  }
+                }
+                hit = true;
+                break;
+              }
+            }
+          }
+        }
+      }
+    }
   }
 
   // =========================================================================
@@ -3962,7 +4787,13 @@
     drawMesh(car.meshes.headLights, mvp, model, { emissive: [0.85, 0.92, 1.0] });
     drawMesh(car.meshes.tailLights, mvp, model, { emissive: car.braking ? [1.2, 0.1, 0.1] : [0.55, 0.05, 0.05] });
 
-    const wheelOffsets = [
+    if (car.meshes.sirenRed && car.meshes.sirenBlue) {
+      const flash = Math.sin(performance.now() * 0.026) > 0;
+      drawMesh(car.meshes.sirenRed, mvp, model, { emissive: flash ? [2.6, 0.08, 0.10] : [0.25, 0.02, 0.02] });
+      drawMesh(car.meshes.sirenBlue, mvp, model, { emissive: !flash ? [0.12, 0.45, 2.8] : [0.02, 0.05, 0.28] });
+    }
+
+    const wheelOffsets = car.wheelOffsets || [
       [-0.95, 0.35, 1.35, true],
       [ 0.95, 0.35, 1.35, true],
       [-0.96, 0.35, -1.35, false],
@@ -4138,6 +4969,8 @@
       emissive: tdef.theme === 'night' ? [0.65, 0.72, 0.85] : [0.22, 0.20, 0.24]
     });
 
+    for (const tc of trafficCars) renderCar(tc, vp);
+    for (const pc of policeCars) renderCar(pc, vp);
     for (const c of cars) renderCar(c, vp);
 
     for (let i = debrisList.length - 1; i >= 0; i--) {
@@ -4385,12 +5218,42 @@
     });
     ctx.closePath(); ctx.stroke();
 
+    for (const tc of trafficCars) {
+      const [mx, mz] = toMap(tc.pos[0], tc.pos[2]);
+      ctx.fillStyle = tc.vType === 'bus' ? '#f59e0b' : (tc.vType === 'truck' ? '#94a3b8' : 'rgba(255,255,255,0.55)');
+      ctx.fillRect(mx - 1.5, mz - 1.5, 3, 3);
+    }
+    const pFlash = Math.sin(performance.now() * 0.026) > 0;
+    for (const pc of policeCars) {
+      const [mx, mz] = toMap(pc.pos[0], pc.pos[2]);
+      ctx.fillStyle = pFlash ? '#ff2a4b' : '#38bdf8';
+      ctx.beginPath();
+      ctx.arc(mx, mz, 3.6, 0, Math.PI*2);
+      ctx.fill();
+    }
     for (const c of cars) {
       const [mx, mz] = toMap(c.pos[0], c.pos[2]);
       ctx.fillStyle = c.isPlayer ? '#00e5ff' : '#ff2a4b';
       ctx.beginPath();
       ctx.arc(mx, mz, c.isPlayer ? 4.5 : 3, 0, Math.PI*2);
       ctx.fill();
+    }
+
+    const hb = document.getElementById('hazardBanner');
+    if (hb) {
+      let minP = 9999;
+      for (const pc of policeCars) {
+        const d = Math.hypot(pc.pos[0] - player.pos[0], pc.pos[2] - player.pos[2]);
+        if (d < minP) minP = d;
+      }
+      if (minP < 55 && racePhase === 'racing') {
+        hb.textContent = pFlash ? '🚨 警車追截中！注意穿梭公路車流' : '🚓 警車迫近！切勿撞上巴士或貨車';
+        hb.style.borderColor = pFlash ? '#ff2a4b' : '#38bdf8';
+        hb.style.color = pFlash ? '#ff6b81' : '#7dd3fc';
+        hb.classList.remove('hidden');
+      } else {
+        hb.classList.add('hidden');
+      }
     }
   }
 
@@ -4489,6 +5352,8 @@
     hideModal();
     racePhase = 'menu';
     state.champState = null;
+    trafficCars = [];
+    policeCars = [];
     SoundEngine.update(0, false, 0, false);
     document.getElementById('hudScreen').classList.add('hidden');
     document.getElementById('countdownOverlay').classList.add('hidden');
@@ -4561,24 +5426,63 @@
     toast('已重設陀螺儀水平中心點');
   }
 
-  function bindTouchBtn(id, key) {
-    const el = document.getElementById(id);
-    const set = (v, e) => {
-      if (e) e.preventDefault();
-      touchInput[key] = v;
-      el.classList.toggle('active', v);
-    };
-    el.addEventListener('pointerdown', e => { SoundEngine.init(); set(true, e); });
-    el.addEventListener('pointerup', e => set(false, e));
-    el.addEventListener('pointercancel', e => set(false, e));
-    el.addEventListener('pointerleave', e => set(false, e));
+  const touchBtns = [
+    { id: 'tLeft',  key: 'left',  pad: 12 },
+    { id: 'tRight', key: 'right', pad: 12 },
+    { id: 'tGas',   key: 'gas',   pad: 14 },
+    { id: 'tBrake', key: 'brake', pad: 10 },
+    { id: 'tDrift', key: 'drift', pad: 10 },
+    { id: 'tNitro', key: 'nitro', pad: 10 }
+  ].map(b => ({ ...b, el: document.getElementById(b.id) }));
+
+  function updateTouchesFromPoints(points) {
+    for (const b of touchBtns) touchInput[b.key] = false;
+    for (const pt of points) {
+      for (const b of touchBtns) {
+        if (!b.el || b.el.classList.contains('hidden')) continue;
+        const r = b.el.getBoundingClientRect();
+        if (r.width === 0 || r.height === 0) continue;
+        if (pt.x >= r.left - b.pad && pt.x <= r.right + b.pad &&
+            pt.y >= r.top - b.pad && pt.y <= r.bottom + b.pad) {
+          touchInput[b.key] = true;
+        }
+      }
+    }
+    for (const b of touchBtns) {
+      if (b.el) b.el.classList.toggle('active', touchInput[b.key]);
+    }
   }
-  bindTouchBtn('tLeft', 'left');
-  bindTouchBtn('tRight', 'right');
-  bindTouchBtn('tGas', 'gas');
-  bindTouchBtn('tBrake', 'brake');
-  bindTouchBtn('tDrift', 'drift');
-  bindTouchBtn('tNitro', 'nitro');
+
+  const touchOverlayEl = document.getElementById('touchOverlay');
+  touchOverlayEl.addEventListener('contextmenu', e => e.preventDefault());
+  touchOverlayEl.addEventListener('selectstart', e => e.preventDefault());
+
+  const handleTouchEvent = e => {
+    e.preventDefault();
+    SoundEngine.init();
+    const pts = [];
+    for (let i = 0; i < e.touches.length; i++) {
+      pts.push({ x: e.touches[i].clientX, y: e.touches[i].clientY });
+    }
+    updateTouchesFromPoints(pts);
+  };
+  touchOverlayEl.addEventListener('touchstart', handleTouchEvent, { passive: false });
+  touchOverlayEl.addEventListener('touchmove', handleTouchEvent, { passive: false });
+  touchOverlayEl.addEventListener('touchend', handleTouchEvent, { passive: false });
+  touchOverlayEl.addEventListener('touchcancel', handleTouchEvent, { passive: false });
+
+  // Desktop mouse testing fallback for touch overlay
+  let mouseDownOverlay = false;
+  touchOverlayEl.addEventListener('mousedown', e => {
+    mouseDownOverlay = true; SoundEngine.init();
+    updateTouchesFromPoints([{ x: e.clientX, y: e.clientY }]);
+  });
+  window.addEventListener('mousemove', e => {
+    if (mouseDownOverlay) updateTouchesFromPoints([{ x: e.clientX, y: e.clientY }]);
+  });
+  window.addEventListener('mouseup', () => {
+    if (mouseDownOverlay) { mouseDownOverlay = false; updateTouchesFromPoints([]); }
+  });
 
   // =========================================================================
   // 13. MENU UI RENDERING & EVENT WIRING
@@ -4886,6 +5790,8 @@
       updateHUD();
     } else if (racePhase === 'racing') {
       raceTime += dt;
+      for (const tc of trafficCars) stepTrafficVehicle(tc, dt);
+      for (const pc of policeCars) stepPoliceCar(pc, dt);
       for (const c of cars) stepCar(c, dt);
       if (racePhase === 'racing') {
         handleCarCollisions();
